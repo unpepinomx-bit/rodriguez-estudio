@@ -633,3 +633,16 @@ fieldset.field{border:0;padding:0;margin:0}
 }
 @media(max-width:760px){.pill{transition:transform .35s var(--ease),opacity .35s}.pill-hide .pill{transform:translate(-50%,160%);opacity:0}.pill-hide .fab{transform:scale(.0)}}
 @media(max-width:760px){.ftr .cols>div:last-child{grid-column:1/-1}}
+
+/* Intro de entrada: plano dorado que se dibuja, nombre y telón */
+.intro{position:fixed;inset:0;z-index:200;background:var(--carbon);display:grid;place-items:center;pointer-events:none;animation:introOut .9s cubic-bezier(.77,0,.18,1) 2.1s forwards}
+.intro-in{display:grid;justify-items:center;text-align:center}
+.intro-plano{width:clamp(84px,12vw,120px);height:auto;margin-bottom:26px;overflow:visible}
+.intro-plano path{fill:none;stroke:var(--champagne);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:600;stroke-dashoffset:600;animation:introDraw 1.3s cubic-bezier(.6,0,.2,1) .15s forwards}
+.intro-name{font:400 clamp(44px,7vw,84px)/1 var(--serif);color:var(--marfil);letter-spacing:-.01em;clip-path:inset(0 0 100% 0);animation:introUp .8s cubic-bezier(.2,.7,.2,1) .9s forwards}
+.intro-sub{margin-top:14px;font:500 12px/1 var(--sans);letter-spacing:.2em;color:var(--champagne);opacity:0;animation:introSub 1s ease 1.3s forwards}
+@keyframes introDraw{to{stroke-dashoffset:0}}
+@keyframes introUp{from{clip-path:inset(0 0 100% 0);transform:translateY(18px)}to{clip-path:inset(0 0 -20% 0);transform:none}}
+@keyframes introSub{from{opacity:0;letter-spacing:.2em}to{opacity:1;letter-spacing:.6em}}
+@keyframes introOut{to{transform:translateY(-100%);visibility:hidden}}
+.no-intro .intro{display:none}
